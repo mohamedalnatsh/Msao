@@ -1,71 +1,93 @@
-# Msao
+# Msao | Multi-Section Landing Template
 
-Project Overview
-- **Project name**: `Msao` — a static personal/portfolio website built with HTML and CSS.
-- **Purpose**: A template-style personal website to showcase articles, a gallery, features, team members, services, and other sections. The project consists of HTML, CSS, images, and optional web fonts.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Font Awesome](https://img.shields.io/badge/Font%20Awesome-528DD7?style=flat-square&logo=fontawesome&logoColor=white) ![Live Demo](https://img.shields.io/badge/Live%20Demo-2F855A?style=flat-square&logo=githubpages&logoColor=white)
 
-Repository Structure
-- `index.Html`: The main homepage.
-- `css/`: Stylesheets
-  - `normalize.css` — browser reset/normalization.
-  - `Msao.css` — main project styles.
-  - `all.min.css` — bundled icon/font CSS (e.g., Font Awesome).
-- `JS/`: Contains `main.js` for simple JavaScript behavior.
-- `images/`: Project images (articles, gallery, avatars, etc.)
-- `webfonts/`: Web fonts (if included locally).
+🌐 [العربية](README.ar.md)
 
-Requirements
-- A modern browser (Chrome, Edge, Firefox) with HTML5 and CSS3 support.
-- No server required — the project is static and can be opened directly.
+A long-form landing page template with articles, gallery, features, services, work steps, events, team, testimonials, pricing, statistics, videos and a contact section.
 
-Running Locally
-- Open the project folder and double-click `index.Html`, or run from PowerShell:
+**[Open the live demo](https://mohamedalnatsh.github.io/Msao/)**
 
-```powershell
-start .\index.Html
+---
+
+## Overview
+
+Msao is a template for a site that needs many sections on one page. Every block has its own anchor and styling, so you can keep the sections you need and delete the rest. `JS/main.js` adds the animated statistics counters and the countdown timer.
+
+## Features
+
+- **Thirteen sections**, articles, gallery, features, services, work steps, events, team, testimonials, pricing, skills, videos, statistics and a discount banner.
+- **Animated counters** in `JS/main.js` (`startCount()`) for the statistics strip.
+- **Countdown timer** wired to a fixed target date; change the date in `JS/main.js` before using it.
+- **Cairo webfont** for Arabic typography, Font Awesome icons and `normalize.css` for consistent rendering.
+- **Responsive layout** with a sticky header and smooth in-page anchors.
+
+## Tech Stack
+
+| Area | Stack |
+| :--- | :--- |
+| Markup | HTML5 |
+| Styling | CSS3 (`normalize.css` + `Msao.css`) |
+| Logic | Vanilla JavaScript (`JS/main.js`) |
+| Fonts and icons | Cairo, Font Awesome |
+| Hosting | GitHub Pages |
+
+## Getting Started
+
+No build step and no dependencies. Clone the repository:
+
+```bash
+git clone https://github.com/mohamedalnatsh/Msao.git
+cd Msao
 ```
 
-- To serve the site locally (useful during development):
+Open `index.html` directly in a browser, or serve the folder locally:
 
-```powershell
-# If you use VS Code Live Server: open the folder and click "Go Live"
-# Or using Python 3's simple HTTP server (serves current folder):
-python -m http.server 8000; start http://localhost:8000/index.Html
+```bash
+python -m http.server 8000
 ```
 
-Fonts and Icons
-- The project loads the Google font `Cairo` via link in `index.Html`.
-- Font Awesome (or other icon sets) is included via `css/all.min.css`. If icons do not show, replace with the CDN link.
+Then visit <http://localhost:8000>.
 
-Customization and Development Tips
-- Edit `css/Msao.css` to change colors, layout, and typography.
-- Optimize images (WebP or compressed JPEG/PNG) before publishing.
-- Minify CSS and JavaScript for production builds and remove unused rules.
-- If deploying to a Linux/Unix host, ensure file names and paths match case-sensitively.
+## Customization
 
-Common Issues & Fixes
-- Font Awesome icons missing: ensure `css/all.min.css` exists, or use CDN:
+- **Colours and layout** live in `css/Msao.css`; the icon font is `css/all.min.css`.
+- **Sections**: every block is a `<section>` in `index.html` with its own anchor in the header menu. Delete what you do not need and drop the matching menu link.
+- **Images**: replace the files in `images/`, keeping the names the markup expects.
+- **Countdown**: set `countDownDate` in `JS/main.js` to your own date.
+- **Counters**: the numbers in the statistics strip are animated by `startCount()`.
 
-```html
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+## Troubleshooting
+
+**Icons show as empty squares.** `css/all.min.css` is missing or the path is wrong. As a fallback, link Font Awesome from a CDN.
+
+**Cairo does not render.** If the local `webfonts/` are missing, link the font from Google Fonts instead.
+
+**The countdown shows zeros.** The target date in `JS/main.js` is in the past; set a new one.
+
+## Project Structure
+
+```text
+Msao/
+├── index.html      # all page sections
+├── css/
+│   ├── Msao.css
+│   ├── normalize.css
+│   └── all.min.css # icon font
+├── JS/
+│   └── main.js     # counters and countdown
+├── images/         # articles, gallery, team avatars
+└── webfonts/
 ```
 
-- Google fonts not loading: check internet access or host fonts locally in `webfonts/` and update the `@font-face` or link paths.
+## Author
 
-License & Credits
-- This project is a personal template. Add a `LICENSE` file (e.g., MIT) if you want to make the license explicit.
-- Fonts: Google Fonts (Cairo). Icons: Font Awesome (if used).
+**Mohamed Abdalnabi (AL-Natsha)**, front-end and software developer.
 
-Contact
-- Author: Msao
-- For help or contributions, add contact details or open an issue in the project repository.
+- GitHub: [@mohamedalnatsh](https://github.com/mohamedalnatsh)
+- Portfolio: [mohamedalnatsh.github.io/portfolio](https://mohamedalnatsh.github.io/portfolio/)
+- Email: [mohamed.alnatsh@gmail.com](mailto:mohamed.alnatsh@gmail.com)
 
-Suggested Next Steps (optional)
-- Add a `LICENSE` file (e.g., MIT) and a `CONTRIBUTING.md` to accept contributions.
-- Add a `favicon.ico` and improve SEO meta tags in `index.Html`.
-- Replace local icon CSS with CDN links if `all.min.css` is not present.
+## License
 
-If you want, I can also:
-- translate this README into other languages;
-- add a `LICENSE` (MIT) and `CONTRIBUTING.md`;
-- modify `index.Html` to use CDN for Font Awesome.
+No license file is included in this repository. Ask the author before reusing the code.
